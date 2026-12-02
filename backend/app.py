@@ -29,11 +29,13 @@ def get_query_results():
         results = []
         for hit in hits:
             song_object = {}
-            song_object["match_score"] = hit.score
+            song_object["match_score"] = round(float(hit.score),2)
 
             song_data = json.loads(searcher.doc(hit.docid).raw())
             for col in doc_ouptut_columns: 
                 song_object[col] = song_data[col]
+            
+            song_object["artist_names"] = song_object.get("artist_names", "").replace("|", ", ")
 
             results.append(song_object)
         return jsonify({"results": results})
