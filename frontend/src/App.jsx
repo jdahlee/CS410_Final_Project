@@ -11,6 +11,12 @@ function App() {
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
   const [topK, setTopK] = useState(5);
 
+  const [bm25K1, setbm25K1] = useState(0.9);
+  const [bm25B, setBm25B] = useState(0.4);
+  const [rm3OgQWeight, setRm3OgQWeight] = useState(0.5);
+  const [rm3ExpansionTerms, setRm3ExpansionTerms] = useState(10);
+  const [qldMu, setQldMu] = useState(1000);
+
   const searchAlgorithmDict = {
     1: "bm25",
     2: "rm3",
@@ -20,9 +26,18 @@ function App() {
   const handleFetchMatchingSongs = async () => {
     setMatchingSongsElements(<Song placeHolder={true} />);
     const searchAlg = searchAlgorithmDict[searchAlgorithmKey];
-    const response = await fetchMatchingSongs(query, topK, searchAlg);
+    const response = await fetchMatchingSongs(
+      query,
+      topK,
+      searchAlg,
+      bm25K1,
+      bm25B,
+      rm3OgQWeight,
+      rm3ExpansionTerms,
+      qldMu
+    );
     if (response?.error) {
-      alert(response?.error);
+      alert(response.error);
     } else {
       setMatchingSongs(response.results);
       console.log("results", response.results);
@@ -74,7 +89,7 @@ function App() {
           {showAdvancedOptions ? (
             <div className="w-full grid">
               <div className="w-full flex justify-between mb-3">
-                <span>Advanced options:</span>
+                <span>Advanced options: </span>
                 <span
                   onClick={() => setShowAdvancedOptions(false)}
                   className={expandButtonStyles}
@@ -83,7 +98,7 @@ function App() {
                 </span>
               </div>
               <div className="grid justify-left pl-5">
-                <div className="flex mb-3 align">
+                <div className="flex mb-3 align-left">
                   <label className="mr-3">Number of songs to retrieve:</label>
                   <input
                     value={topK}
@@ -98,9 +113,61 @@ function App() {
                     onChange={(e) => setSearchAlgorithmKey(e.target.value)}
                   >
                     <option value={1}>BM25</option>
-                    <option value={2}>RM 3</option>
-                    <option value={3}>QLD</option>
+                    <option value={2}>RM 3 pseudo-relevance feedback</option>
+                    <option value={3}>
+                      query likelihood with Dirichlet smoothing
+                    </option>
                   </select>
+                </div>
+                <div className="flex mb-3 pl-6">
+                  {searchAlgorithmKey == 1 ? (
+                    <div>
+                      <div className="flex mb-3 align-left">
+                        <label className="mr-3">K1:</label>
+                        <input
+                          value={bm25K1}
+                          onChange={(e) => setbm25K1(e.target.value)}
+                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                        ></input>
+                      </div>
+                      <div className="flex mb-3 align-left">
+                        <label className="mr-3">B:</label>
+                        <input
+                          value={bm25B}
+                          onChange={(e) => setBm25B(e.target.value)}
+                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                        ></input>
+                      </div>
+                    </div>
+                  ) : searchAlgorithmKey == 2 ? (
+                    <div>
+                      <div className="flex mb-3 align-left">
+                        <label className="mr-3">Expansion terms:</label>
+                        <input
+                          value={rm3ExpansionTerms}
+                          onChange={(e) => setRm3ExpansionTerms(e.target.value)}
+                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                        ></input>
+                      </div>
+                      <div className="flex mb-3 align-left">
+                        <label className="mr-3">Original query weight:</label>
+                        <input
+                          value={rm3OgQWeight}
+                          onChange={(e) => setRm3OgQWeight(e.target.value)}
+                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                        ></input>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex mb-3 align-left">
+                      <label className="mr-3">Mu:</label>
+                      <input
+                        value={qldMu}
+                        onChange={(e) => setQldMu(e.target.value)}
+                        className={`flex px-2 w-18 h-full ${borderStyles}`}
+                      ></input>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

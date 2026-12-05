@@ -28,9 +28,20 @@ def get_query_results():
     if search_algorithm not in search_algorithms:
         return jsonify({"error": "invalid search algorithm parameter"}), 400
 
-    if search_algorithm == "bm25": searcher.set_bm25()
-    elif search_algorithm == "rm3": searcher.set_rm3()
-    elif search_algorithm == "qld": searcher.set_qld()
+    if search_algorithm == "bm25": 
+        k1_arg = request.args.get("bm25K1", 0.9, type=float)
+        b_arg = request.args.get("bm25B", 0.4, type=float)
+        searcher.set_bm25(k1=k1_arg, b=b_arg)
+        print(f"Algorithm: bm25 k1: {k1_arg} b: {b_arg}")
+    elif search_algorithm == "rm3": 
+        fb_terms_arg = request.args.get("rm3ExpansionTerms", 10, type=int)
+        original_query_weight_arg = request.args.get("rm3OgQWeight", 0.5, type=float)
+        searcher.set_rm3(fb_terms=fb_terms_arg, original_query_weight=original_query_weight_arg)
+        print(f"Algorithm: rm3 fb_terms: {fb_terms_arg} original_query_weight: {original_query_weight_arg}")
+    elif search_algorithm == "qld": 
+        mu_arg = request.args.get("qldMu", 1000, type=float)
+        searcher.set_qld(mu=mu_arg)
+        print(f"Algorithm: qld mu: {mu_arg}")
     
     try:
         hits = searcher.search(query, k=top_k)
