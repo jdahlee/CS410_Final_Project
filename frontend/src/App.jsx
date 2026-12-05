@@ -17,15 +17,15 @@ function App() {
   const [rm3ExpansionTerms, setRm3ExpansionTerms] = useState(10);
   const [qldMu, setQldMu] = useState(1000);
 
-  const searchAlgorithmDict = {
-    1: "bm25",
-    2: "rm3",
-    3: "qld",
-  };
-
   const handleFetchMatchingSongs = async () => {
     setMatchingSongsElements(<Song placeHolder={true} />);
+    const searchAlgorithmDict = {
+      1: "bm25",
+      2: "rm3",
+      3: "qld",
+    };
     const searchAlg = searchAlgorithmDict[searchAlgorithmKey];
+
     const response = await fetchMatchingSongs(
       query,
       topK,
@@ -56,6 +56,7 @@ function App() {
           releaseDate={s.release_date}
           trackName={s.track_name}
           key={i}
+          query={query}
         />
       ))
     );
@@ -83,7 +84,11 @@ function App() {
             placeholder="Enter your song query here"
             className={`w-lg h-20 p-4 text-center text-black ${borderStyles}`}
           ></textarea>
-          <button onClick={handleFetchMatchingSongs} className={buttonStyles}>
+          <button
+            onClick={handleFetchMatchingSongs}
+            className={buttonStyles}
+            title="Search for matching songs"
+          >
             Search
           </button>
           {showAdvancedOptions ? (
@@ -93,6 +98,7 @@ function App() {
                 <span
                   onClick={() => setShowAdvancedOptions(false)}
                   className={expandButtonStyles}
+                  title="Click to close advanced options"
                 >
                   -
                 </span>
@@ -111,6 +117,8 @@ function App() {
                   <select
                     value={searchAlgorithmKey}
                     onChange={(e) => setSearchAlgorithmKey(e.target.value)}
+                    className="hover:cursor-pointer"
+                    title="Click to select searching algorithm"
                   >
                     <option value={1}>BM25</option>
                     <option value={2}>RM 3 pseudo-relevance feedback</option>
@@ -177,6 +185,7 @@ function App() {
               <span
                 onClick={() => setShowAdvancedOptions(true)}
                 className={expandButtonStyles}
+                title="Click to see advanced search options"
               >
                 +
               </span>
