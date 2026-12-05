@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
-import { health, fetchMatchingSongs } from "./requests";
+import { fetchMatchingSongs } from "./requests";
 import Song from "./Song";
 
 function App() {
@@ -40,7 +40,6 @@ function App() {
       alert(response.error);
     } else {
       setMatchingSongs(response.results);
-      console.log("results", response.results);
     }
   };
 
@@ -207,9 +206,6 @@ function App() {
         <div className="w-lg justify-self-center my-6">
           {mathcingSongsElements}
         </div>
-        {/* <button onClick={health} className={buttonStyles}>
-          Health check
-        </button> */}
       </div>
     </>
   );
