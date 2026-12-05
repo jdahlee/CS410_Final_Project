@@ -8,12 +8,9 @@ export const health = async () => {
   return data;
 };
 
-export const fetchMatchingSongs = async (query, topK = null) => {
+export const fetchMatchingSongs = async (query, topK, searchAlg) => {
   const endpoint = "songs";
-  let paramsObj = { query };
-  if (topK) {
-    paramsObj[topK] = topK;
-  }
+  let paramsObj = { query, topK, searchAlg };
   const params = new URLSearchParams(paramsObj);
   const response = await fetch(`${apiBase + endpoint}?${params}`);
   const data = await response.json();

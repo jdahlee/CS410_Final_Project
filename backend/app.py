@@ -23,6 +23,15 @@ def get_query_results():
         return jsonify({"error": "query param is required"}), 400
     top_k = int(request.args.get("topK", 5))
 
+    search_algorithms = ["bm25", "rm3", "qld"]
+    search_algorithm = request.args.get("searchAlg", "bm25")
+    if search_algorithm not in search_algorithms:
+        return jsonify({"error": "invalid search algorithm parameter"}), 400
+
+    if search_algorithm == "bm25": searcher.set_bm25()
+    elif search_algorithm == "rm3": searcher.set_rm3()
+    elif search_algorithm == "qld": searcher.set_qld()
+    
     try:
         hits = searcher.search(query, k=top_k)
         
