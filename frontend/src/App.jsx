@@ -75,26 +75,32 @@ function App() {
         <div className="w-full my-10">
           <h1>CS 410 Song Finder</h1>
         </div>
-        <div className="w-full my-10 grid justify-center space-y-4">
-          <textarea
-            id="lyrics query"
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Enter your song query here"
-            className={`w-lg h-20 p-4 text-center text-black ${borderStyles}`}
-          ></textarea>
-          <button
-            onClick={handleFetchMatchingSongs}
-            className={buttonStyles}
-            title="Search for matching songs"
-          >
-            Search
-          </button>
+        <div className="w-full mt-10 mb-4 grid justify-center space-y-2">
+          <div className="flex">
+            <span className="mr-3">
+              <textarea
+                id="lyrics query"
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Enter your song query here"
+                className={`w-md h-20 p-4 text-center text-black ${borderStyles}`}
+              ></textarea>
+            </span>
+            <span className="h-20">
+              <button
+                onClick={handleFetchMatchingSongs}
+                className={`${buttonStyles} h-full`}
+                title="Search for matching songs"
+              >
+                Search
+              </button>
+            </span>
+          </div>
           {showAdvancedOptions ? (
-            <div className="w-full grid">
+            <div className={`w-full grid p-3 ${borderStyles}`}>
               <div className="w-full flex justify-between mb-3">
-                <span>Advanced options: </span>
+                <span className="text-black">Advanced options: </span>
                 <span
                   onClick={() => setShowAdvancedOptions(false)}
                   className={expandButtonStyles}
@@ -105,19 +111,21 @@ function App() {
               </div>
               <div className="grid justify-left pl-5">
                 <div className="flex mb-3 align-left">
-                  <label className="mr-3">Number of songs to retrieve:</label>
+                  <label className="mr-3 text-black">
+                    Number of songs to retrieve:
+                  </label>
                   <input
                     value={topK}
                     onChange={(e) => setTopK(e.target.value)}
-                    className={`flex px-2 w-12 h-full ${borderStyles}`}
+                    className={`flex px-2 w-12 h-full text-black ${borderStyles}`}
                   ></input>
                 </div>
                 <div className="flex mb-3">
-                  <label className="mr-3">Search algorithm:</label>
+                  <label className="mr-3 text-black">Search algorithm:</label>
                   <select
                     value={searchAlgorithmKey}
                     onChange={(e) => setSearchAlgorithmKey(e.target.value)}
-                    className="hover:cursor-pointer"
+                    className={`hover:cursor-pointer text-black px-2 py-1 ${borderStyles}`}
                     title="Click to select searching algorithm"
                   >
                     <option value={1}>BM25</option>
@@ -131,48 +139,52 @@ function App() {
                   {searchAlgorithmKey == 1 ? (
                     <div>
                       <div className="flex mb-3 align-left">
-                        <label className="mr-3">K1:</label>
+                        <label className="mr-3 text-black">K1:</label>
                         <input
                           value={bm25K1}
                           onChange={(e) => setbm25K1(e.target.value)}
-                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                          className={`flex px-2 w-12 h-full text-black ${borderStyles}`}
                         ></input>
                       </div>
                       <div className="flex mb-3 align-left">
-                        <label className="mr-3">B:</label>
+                        <label className="mr-3 text-black">B:</label>
                         <input
                           value={bm25B}
                           onChange={(e) => setBm25B(e.target.value)}
-                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                          className={`flex px-2 w-12 h-full text-black ${borderStyles}`}
                         ></input>
                       </div>
                     </div>
                   ) : searchAlgorithmKey == 2 ? (
                     <div>
                       <div className="flex mb-3 align-left">
-                        <label className="mr-3">Expansion terms:</label>
+                        <label className="mr-3 text-black">
+                          Expansion terms:
+                        </label>
                         <input
                           value={rm3ExpansionTerms}
                           onChange={(e) => setRm3ExpansionTerms(e.target.value)}
-                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                          className={`flex px-2 w-12 h-full text-black ${borderStyles}`}
                         ></input>
                       </div>
                       <div className="flex mb-3 align-left">
-                        <label className="mr-3">Original query weight:</label>
+                        <label className="mr-3 text-black">
+                          Original query weight:
+                        </label>
                         <input
                           value={rm3OgQWeight}
                           onChange={(e) => setRm3OgQWeight(e.target.value)}
-                          className={`flex px-2 w-12 h-full ${borderStyles}`}
+                          className={`flex px-2 w-12 h-full text-black ${borderStyles}`}
                         ></input>
                       </div>
                     </div>
                   ) : (
                     <div className="flex mb-3 align-left">
-                      <label className="mr-3">Mu:</label>
+                      <label className="mr-3 text-black">Mu:</label>
                       <input
                         value={qldMu}
                         onChange={(e) => setQldMu(e.target.value)}
-                        className={`flex px-2 w-18 h-full ${borderStyles}`}
+                        className={`flex px-2 w-18 h-full text-black ${borderStyles}`}
                       ></input>
                     </div>
                   )}
@@ -180,8 +192,8 @@ function App() {
               </div>
             </div>
           ) : (
-            <div className="w-full flex justify-between">
-              <span>Advanced options</span>
+            <div className={`w-full flex justify-between p-3 ${borderStyles}`}>
+              <span className="text-black">Advanced options:</span>
               <span
                 onClick={() => setShowAdvancedOptions(true)}
                 className={expandButtonStyles}
@@ -192,7 +204,7 @@ function App() {
             </div>
           )}
         </div>
-        <div className="w-lg justify-self-center my-10">
+        <div className="w-lg justify-self-center my-6">
           {mathcingSongsElements}
         </div>
         {/* <button onClick={health} className={buttonStyles}>

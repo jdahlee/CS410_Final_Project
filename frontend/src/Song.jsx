@@ -21,7 +21,12 @@ function Song({
       return <></>;
     }
 
-    const querySet = new Set(query.toLowerCase().split(" "));
+    const querySet = new Set(
+      query
+        .toLowerCase()
+        .split(" ")
+        .map((w) => w.replace(/[^\p{L}\p{N}]/gu, ""))
+    );
     if (ignoreStopWords) {
       stopWords.forEach((word) => querySet.delete(word));
     }
