@@ -9,6 +9,7 @@ function App() {
   const [mathcingSongsElements, setMatchingSongsElements] = useState([]);
   const [searchAlgorithmKey, setSearchAlgorithmKey] = useState(1);
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
+  const [showAboutSection, setShowAboutSection] = useState(false);
   const [topK, setTopK] = useState(5);
 
   const [bm25K1, setbm25K1] = useState(0.9);
@@ -75,6 +76,60 @@ function App() {
           <h1>CS 410 Song Finder</h1>
         </div>
         <div className="w-full mt-10 mb-4 grid justify-center space-y-2">
+          <div className={`w-full grid p-3 ${borderStyles}`}>
+            {showAboutSection ? (
+              <div className="max-w-lg">
+                <div className="w-full flex justify-between mb-3">
+                  <span className="text-black">About: </span>
+                  <span
+                    onClick={() => setShowAboutSection(false)}
+                    className={expandButtonStyles}
+                    title="Click to close about section"
+                  >
+                    -
+                  </span>
+                </div>
+                <div>
+                  <p>
+                    Welcome to the CS 410 Song Finder!
+                    <br />
+                    <br />
+                    The purpose of this tool is to address the problem of not
+                    being able to remember the name of a song despite having a
+                    portion of the lyrics stuck in your head.
+                    <br />
+                    <br />
+                    To use the tool, simply enter the portion of the lyrics that
+                    you remember into the textarea below and hit the search
+                    button. Matching songs will be displayed below and you can
+                    click between them to see if any match the song in your
+                    head.
+                    <br />
+                    *Note that lyrics are collapsed by default but can be
+                    expanded with the associated plus button for each song.
+                    <br />
+                    <br />
+                    If the intended song is not found or you're just interested,
+                    you can also expand the advanced search options to customize
+                    your search such as increasing the number of songs retrieved
+                    or changing the search algorithm and its associated
+                    paramters.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="w-full flex justify-between mb-3">
+                <span className="text-black">About: </span>
+                <span
+                  onClick={() => setShowAboutSection(true)}
+                  className={expandButtonStyles}
+                  title="Click to open about section"
+                >
+                  +
+                </span>
+              </div>
+            )}
+          </div>
           <div className="flex">
             <span className="mr-3">
               <textarea
